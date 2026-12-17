@@ -22,6 +22,31 @@ print(sys.platform, sys.implementation.name, sys.version.split()[0], os.uname().
 
 ## 在 Jupyter 中启动
 
+### 指定银行允许写入的目录
+
+从 v0.4.2 起，如果 wheel 已经安装在当前 Jupyter 内核中，在新内核的第一个单元格执行以下代码即可。请把示例路径换成银行分配给当前用户的可写持久目录。
+
+```python
+import bankml
+
+app = bankml.ui(tmp_path="/data/my_project")
+app
+```
+
+直接加载 wheel 时，先按下文把文件加入模块搜索路径，再用同样的 `tmp_path` 参数启动。无需指定工作目录时，`bankml.ui()` 仍可使用。
+
+| 文件 | 指定 `tmp_path` 后的位置 |
+| --- | --- |
+| 依赖缓存、展开临时文件和 Python 字节码缓存 | `tmp_path/.bankml-cache/`。已安装的包直接读取原有依赖 |
+| 机器码、许可证及其临时文件 | `tmp_path/.bankml-license/` |
+| 界面中保存和加载的模型、导出的打分结果 | 相对路径按 `tmp_path` 解析，绝对路径按填写的位置读写 |
+
+首次使用新目录需要激活。重启后指定同一路径可复用机器码和许可证。请勿清空许可目录。指定的目录优先于 `BANKML_CACHE_DIR` 和 `BANKML_LICENSE_DIR`。不可写时会提示错误，不会改用其他目录。
+
+请在访问 `bankml.license_status()`、`bankml.runtime_path` 或其他业务接口前调用 `ui(tmp_path=...)`。同一内核共用运行库和许可状态，切换目录前请重启内核。该参数同时设置当前内核的 Python 字节码缓存位置 `sys.pycache_prefix`，不改变 Notebook 当前目录。导入原始数据时的相对路径仍以 Notebook 当前目录为准。可通过 `app.tmp_path` 查看工作目录。
+
+### 直接从 wheel 加载
+
 把一个匹配的 wheel 放入 Notebook 当前工作目录，重启内核，在导入建模库前执行以下单元格。
 
 ```python
@@ -36,7 +61,7 @@ app = bankml.ui()
 app
 ```
 
-包内包含建模、表格读写和控件所需的 Python 依赖，无需在银行环境中运行 Shell、pip 或联网。首次导入会校验并展开运行库，请为 `~/.cache/bank-model` 预留 500 MiB 空间。该目录需要允许加载动态库，也可以在首次导入前通过 `BANKML_CACHE_DIR` 指定私有缓存目录。系统需提供常用的 Linux 动态库。交互界面需要 Jupyter 前端支持 widgets。
+包内包含建模、表格读写和控件所需的 Python 依赖，无需在银行环境中运行 Shell、pip 或联网。直接从 wheel 加载时，首次调用接口会校验并展开运行库，请为 `~/.cache/bank-model` 预留 500 MiB 空间。该目录需要允许加载动态库，也可以在首次导入前通过 `BANKML_CACHE_DIR` 指定私有缓存目录。系统需提供常用的 Linux 动态库。交互界面需要 Jupyter 前端支持 widgets。
 
 ![Bank-Model 首次打开的工作台](docs/未激活.png)
 
@@ -49,4 +74,4 @@ app
 
 ![模拟数据的训练和验证结果](docs/任务详情.png)
 
-新安装默认将机器码和许可证保存在 `~/.local/share/bank-model/license`。如果 Jupyter 重启后会清空用户目录，请在首次导入前将 `BANKML_LICENSE_DIR` 设为仅本人可访问的持久目录。请勿在公开问题、截图或示例文件中提交真实客户数据、模型、机器码或许可证。
+未指定 `tmp_path` 时，新安装默认将机器码和许可证保存在 `~/.local/share/bank-model/license`。如果 Jupyter 重启后会清空用户目录，请在首次导入前将 `BANKML_LICENSE_DIR` 设为仅本人可访问的持久目录。请勿在公开问题、截图或示例文件中提交真实客户数据、模型、机器码或许可证。
