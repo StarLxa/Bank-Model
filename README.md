@@ -2,11 +2,11 @@
 
 在银行内网的 Jupyter 中导入客户宽表、训练模型、独立验证并批量打分。**下载一个与内核架构匹配的 `.whl`，上传到工作目录即可。** 首次使用需要离线激活。
 
-[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.5.4 示例 Notebook](examples/快速开始.ipynb)
+[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.5.5 示例 Notebook](examples/快速开始.ipynb)
 
-本页适用于 **v0.5.4**。旧版请查看 [v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
+本页适用于 **v0.5.5**。旧版请查看 [v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
 
-### 0.5.4 兼容范围
+### 0.5.5 兼容范围
 
 Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。按 **Jupyter 内核架构** 选择一个文件。可在 Notebook 中执行 `import os, sys` 和 `print(os.uname().machine, sys.version)` 查看。
 
@@ -14,8 +14,8 @@ Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。�
 
 | 内核架构 | 单文件交付包 | 约占空间 |
 | --- | --- | ---: |
-| Intel / AMD | `bank_model-0.5.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 61 MiB |
-| ARM64 | `bank_model-0.5.4-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 56 MiB |
+| Intel / AMD | `bank_model-0.5.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 61 MiB |
+| ARM64 | `bank_model-0.5.5-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 56 MiB |
 
 - CPython 3.10 至 3.13 会先检查当前内核。NumPy 1.26.4（3.13 使用 2.2.6）、Pandas 2.2.3、SciPy 1.15.3、LightGBM 4.6.0 和 PyArrow 20.0.0 的版本匹配且可正常导入时，优先使用当前内核。
 - 依赖缺失、版本不匹配、初始化检查时动态库加载失败、已加载的加密库不兼容，或内核是 3.6 至 3.9、3.14、3.15 时，自动切换到随包提供的 CPython 3.10.22。工作台始终显示在原内核。两条路径复用同一套许可证、界面和建模核心。
@@ -48,7 +48,7 @@ import os, sys
 from pathlib import Path
 
 arch = os.uname().machine
-wheel = Path(f"bank_model-0.5.4-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
+wheel = Path(f"bank_model-0.5.5-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
 sys.path.insert(0, str(wheel.resolve(strict=True)))
 
 import bankml
@@ -70,12 +70,16 @@ app
 2. 在 **设置** 中确认目标字段和客户编号，默认为 `target` 和 `user_id`。在 **数据** 页点击 **导入**，或直接使用内置的训练和验证测试表。所有数据都必须有客户编号。缺少目标列的表仅可用于打分。
 3. 在 **模型** 中新建模型，进入 **训练任务**，点击 **新建训练任务** 选择训练集。程序在训练集内部交叉验证选参，使用全量训练数据建模和回评。内存紧张时自动分批构建训练数据。
 4. 操作列提供 **任务详情、重新训练、删除**。后两项需要二次确认。重新训练成功后才替换原模型。删除任务时保留数据、验证历史、打分历史和 CSV。模型正在被使用时无法删除。
-5. 在 **验证** 页选择已训练的模型和一张含目标的表，可多次独立验证，查看 AUC、KS、Lift 和正样本率。在 **打分** 页选择模型和预测表，操作列可预览结果或生成 CSV 下载链接。验证和打分单独排队，字段顺序可以不同。
+5. 在 **验证** 页选择已训练的模型和一张含目标的表，可多次独立验证，查看 AUC、KS、Lift 和正样本率。在 **打分** 页选择模型和预测表，操作列可预览结果或生成 CSV 下载链接。验证和打分在各自页面显示，字段顺序可以不同。
 6. 重新打开工作台会恢复已保存的数据、模型、设置与任务历史。中断的任务需要手动重新提交。打分结果文件留空时，客户明细仅在原内核可用。指定新 CSV 后，只要原文件保持不变即可跨内核下载。
 
 ## 数据导入与正样本比例
 
 在 **数据 → 导入** 中选择来源。数据列表用目标值为 1 的行数除以总行数，显示两位小数的百分比。没有目标字段时显示「—」。更改设置并保存后，按新目标字段重新计算。
+
+点击 **确认导入**，或用 `ui(data=...)`、`dt_ui(data=...)` 传入数据后，可以继续提交其他表。数据列表会显示排队、下载、校验和写入进度。完成前请保持原文件与 DataFrame 不变。工作台的导入、训练、验证和打分共用内核队列，一次执行一个任务。某项导入失败后，队列会继续处理下一项。内核重启后，已中断的任务需要重新提交。
+
+导入时会分批检查全部数据，为工作副本和分批训练缓存中的每列特征选择整数、定点数（1 至 4 位小数）或浮点数。还原值须与解析后的 `float64` 逐位一致，缺失位置保留。无法无损缩小的列保留双精度。实际节省的空间取决于数据分布。
 
 在提供图灵读取接口的非 Spark 内核中，两个界面会按可用接口增加 Hive 和 HDFS 选项。远程读取需要平台的访问权限。请先在 **设置** 中确认客户编号和目标字段。
 
