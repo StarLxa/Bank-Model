@@ -2,7 +2,7 @@
 ARCH='x86_64'
 STAMP='BANKML_INVENTORY_SHA256_________________________________________'
 VERSIONS={'lightgbm': '4.6.0', 'numpy': '1.26.4', 'pandas': '2.2.3', 'pyarrow': '20.0.0', 'scipy': '1.15.3'}
-__version__='0.5.3'
+__version__='0.5.4'
 """Choose one writable location per kernel, before unpacking native dependencies."""
 
 import os
@@ -559,7 +559,7 @@ class _Embedded:
 class _Views:
     """Only named, authenticated UI modules are loaded into the notebook."""
 
-    names = ("controls", "panels", "portal", "workspace", "jobs", "notebook", "_client")
+    names = ("controls", "panels", "portal", "workspace", "jobs", "notebook", "_client", "_turing")
 
     def __init__(self, worker):
         self.worker = worker
