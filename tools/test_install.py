@@ -75,6 +75,10 @@ display(panel)
 assert panel.children[-1] is panel.locked and "Bank Model" in panel.header.value
 alt = bankml.dt_ui()
 assert alt.children[-1] is alt.locked and "Datatist Model" in alt.header.value
+display(alt)
+for view in (panel, alt):
+    for item in (view.header, view.status_text, view.machine_text, view.token, view.feedback):
+        assert item.style._model_name == "DescriptionStyleModel"
 panel.license_btn.click()
 assert panel.children[-1] is panel.activation
 panel.token.value = "A"*128
