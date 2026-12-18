@@ -24,7 +24,7 @@ jobs:
           - arch: aarch64
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 20
+    timeout-minutes: 35
     env:
       ARCH: ${{ matrix.arch }}
     steps:
@@ -39,7 +39,11 @@ jobs:
           set -euo pipefail
           test "$(uname -m)" = "$ARCH"
           cmp protected/x86_64/VERSION protected/aarch64/VERSION
-          python -m pip install --only-binary=:all: zstandard==0.25.0
+          python -m pip install --only-binary=:all: zstandard==0.25.0 pyelftools==0.32 patchelf==0.19.3.0
+          if ! command -v llvm-objcopy >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y llvm
+          fi
           for attempt in 1 2 3; do
             if python tools/assemble.py --arch "$ARCH" --payload "protected/$ARCH"; then break; fi
             if [[ "$attempt" == 3 ]]; then exit 1; fi
@@ -85,9 +89,9 @@ jobs:
           set -euo pipefail
           wheels=(bank_model-*.whl)
           test "${#wheels[@]}" = 2
-          [[ "${wheels[0]}" =~ ^bank_model-([0-9]+\.[0-9]+\.[0-9]+)-cp310-cp310-manylinux_2_28_aarch64\.whl$ ]]
+          [[ "${wheels[0]}" =~ ^bank_model-([0-9]+\.[0-9]+\.[0-9]+)-py3-none-manylinux_2_17_aarch64\.whl$ ]]
           version="${BASH_REMATCH[1]}"
-          [[ "${wheels[1]}" == "bank_model-$version-cp310-cp310-manylinux_2_28_x86_64.whl" ]]
+          [[ "${wheels[1]}" == "bank_model-$version-py3-none-manylinux_2_17_x86_64.whl" ]]
           cat aarch64.sha256 x86_64.sha256 > SHA256SUMS
           sha256sum --strict --check SHA256SUMS
           sha256sum -- "${wheels[@]}" | cmp - SHA256SUMS
@@ -97,4 +101,4 @@ jobs:
           fi
           gh release create "v$version" "${wheels[@]}" SHA256SUMS \
             --target "$GITHUB_SHA" --title "Bank-Model v$version" \
-            --notes "适用于 Linux、CPython 3.10 和 glibc 2.28 及以上。根据内核架构下载一个 .whl 即可。请勿下载 Source code 作为安装包。首次使用需要离线许可证。[打开 Jupyter 使用说明](https://github.com/$GITHUB_REPOSITORY/blob/v$version/README.md)"
+            --notes "适用于 Linux、常规 CPython 3.6 至 3.15 和 glibc 2.17 及以上。根据内核架构下载一个 .whl 即可。请勿下载 Source code 作为安装包。首次使用需要离线许可证。[打开 Jupyter 使用说明](https://github.com/$GITHUB_REPOSITORY/blob/v$version/README.md)"

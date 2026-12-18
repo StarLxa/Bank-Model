@@ -2,11 +2,7 @@
 
 import argparse
 import ast
-import base64
-import csv
 import hashlib
-import importlib.util
-import io
 import re
 import shutil
 import sys
@@ -15,13 +11,11 @@ import tempfile
 from contextlib import contextmanager
 from pathlib import Path, PurePosixPath
 from urllib.request import urlopen
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import ZipFile
 
 import zstandard
 
 HERE = Path(__file__).resolve().parent
-ABI = "cp310"
-RUNTIME = "bankml/_runtime/"
 PACKAGE = "bank_model"
 SKIP = (
     "cffi/",  # Only the native _cffi_backend is needed by the runtime.
@@ -117,7 +111,7 @@ def include_dependency(name):
         return False
     if p.name == "conftest.py" or p.name.startswith("test_") or p.name == "RECORD":
         return False
-    if ".cpython-" in p.name and ".cpython-310-" not in p.name:
+    if ".cpython-" in p.name and ".cpython-310-" not in p.name and "_cffi_backend" not in p.name:
         return False
     return "-linux-musl" not in p.name
 
@@ -131,12 +125,16 @@ def new_file(path):
         path.hardlink_to(temp)
 
 
-def fetch(arch, cache, local_only):
+def fetch(arch, cache, local_only, *, build_inputs=False):
     items = []
     cache.mkdir(parents=True, exist_ok=True)
     for line in (HERE / "sources.lock").read_text().splitlines():
         sha, url = line.split()
         name = url.rsplit("/", 1)[-1]
+        if name.startswith("cpython-") and arch not in name:
+            continue
+        if build_inputs and not (name.startswith("cpython-") or "xz-embedded" in url):
+            continue
         if name.endswith(".whl") and "-any.whl" not in name and arch not in name:
             continue
         if name.endswith(".conda") and ("/linux-64/" in url) != (arch == "x86_64"):
@@ -174,6 +172,8 @@ ARCHES = ("aarch64", "x86_64")
 MODULES = frozenset(
     [
         "_entry",
+        "_bridge",
+        "_client",
         "_license_format",
         "_public",
         "controls",
@@ -193,7 +193,10 @@ MODULES = frozenset(
 ENTRY = "bootstrap.bin"
 LOADER = "_bankml_loader.so"
 MARKER = b"BANKML_INVENTORY_SHA256".ljust(64, b"_")
-PAYLOAD = frozenset({ENTRY, LOADER} | {f"_bankml/{name}.bme" for name in MODULES})
+BRIDGE = "bridge.so"
+DECODER = "decoder.so"
+TOOLS = ("sources.lock", "assemble.py", "compact.py", "validate_wheel.py")
+PAYLOAD = frozenset({ENTRY, LOADER, BRIDGE, DECODER} | {f"_bankml/{name}.bme" for name in MODULES})
 
 
 def locked_versions(arch):
@@ -212,20 +215,22 @@ def locked_versions(arch):
 def check_payload(arch, files):
     if arch not in ARCHES or set(files) != PAYLOAD:
         raise ValueError("Unrecognized payload or architecture")
-    loader = files[LOADER]
     machine = {"x86_64": 62, "aarch64": 183}[arch]
-    if loader[:6] != b"\x7fELF\x02\x01" or int.from_bytes(loader[18:20], "little") != machine:
-        raise ValueError("Wrong loader architecture")
+    for name in (BRIDGE, DECODER, LOADER):
+        loader = files[name]
+        if loader[:6] != b"\x7fELF\x02\x01" or int.from_bytes(loader[18:20], "little") != machine:
+            raise ValueError("Wrong loader architecture")
     stub = files[ENTRY]
-    if stub[:4] != importlib.util.MAGIC_NUMBER or stub.count(MARKER) != 1:
-        raise ValueError("Invalid CPython import entry")
+    if not stub.startswith(b"# Bank-Model") or stub.count(MARKER) != 1 or DISALLOWED.search(stub):
+        raise ValueError("Invalid portable import entry")
+    ast.parse(stub.decode("utf-8"), feature_version=(3, 6))
     if any(len(files[f"_bankml/{name}.bme"]) <= 28 for name in MODULES):
         raise ValueError("Truncated encrypted module")
 
 
 def checksums(files, version):
     records = {**files, "VERSION": (version + "\n").encode()}
-    for file in ("sources.lock", "assemble.py", "validate_wheel.py"):
+    for file in TOOLS:
         records["tools/" + file] = (HERE / file).read_bytes()
     return "".join(
         f"{hashlib.sha256(data).hexdigest()}  {name}\n" for name, data in sorted(records.items())
@@ -252,112 +257,12 @@ def read_payload(folder, arch):
 
 
 def assemble(arch, cache, out, local_only, version, protected):
-    if sys.implementation.name != "cpython" or sys.version_info[:2] != (3, 10):
-        raise RuntimeError("CPython 3.10 is required")
+    if __package__:
+        from . import compact
+    else:
+        import compact
     check_payload(arch, protected)
-    tag = f"{ABI}-{ABI}-manylinux_2_28_{arch}"
-    info = f"{PACKAGE}-{version}.dist-info"
-    artifacts = fetch(arch, cache, local_only)
-    out.mkdir(parents=True, exist_ok=True)
-    dest = out / f"{PACKAGE}-{version}-{tag}.whl"
-    record = io.StringIO(newline="")
-    writer = csv.writer(record, lineterminator="\n")
-    sources = []
-    versions = {}
-    manifest = []
-    changed = []
-    seen = set()
-    with new_file(dest) as temp, ZipFile(temp, "x") as archive:
-
-        def put(name, content):
-            if name in seen:
-                raise ValueError(f"Duplicate file {name}")
-            seen.add(name)
-            if name.endswith(".py") and DISALLOWED.search(content):
-                raise ValueError(
-                    "External command helper in " + name + " " + str(DISALLOWED.search(content)[0])
-                )
-            entry = ZipInfo(name, (2026, 1, 1, 0, 0, 0))
-            entry.compress_type = ZIP_DEFLATED
-            entry.external_attr = 0o100644 << 16
-            archive.writestr(entry, content, compresslevel=5)
-            digest = hashlib.sha256(content)
-            encoded = base64.urlsafe_b64encode(digest.digest()).decode().rstrip("=")
-            writer.writerow([name, "sha256=" + encoded, len(content)])
-            if name.startswith(RUNTIME):
-                manifest.append(f"{digest.hexdigest()}\t{len(content)}\t{name[len(RUNTIME) :]}\n")
-
-        for path, origin in artifacts:
-            sources.append(origin)
-            if path.suffix == ".conda":
-                for key, data in openmp(path):
-                    put(RUNTIME + key, data)
-                continue
-            if path.suffix == ".txt":
-                put(RUNTIME + "libgomp.COPYING3", path.read_bytes())
-                continue
-            package, dependency_version = path.name.split("-")[:2]
-            if package in ("numpy", "pandas", "scipy", "lightgbm", "pyarrow"):
-                versions[package] = dependency_version
-            with ZipFile(path) as packagefile:
-                for filename in sorted(packagefile.namelist()):
-                    if filename.endswith("/") or not include_dependency(filename):
-                        continue
-                    payload = packagefile.read(filename)
-                    transformed = specialize(filename, payload)
-                    if transformed != payload:
-                        changed.append(filename)
-                    put(RUNTIME + filename, transformed)
-
-        if versions != locked_versions(arch) or not all(
-            RUNTIME + k in seen
-            for k in (
-                "libgomp.so.1",
-                "libgomp.LICENSE.EXCEPTION",
-                "comm/__init__.py",
-                "ipywidgets/__init__.py",
-                "pandas/_version_meson.py",
-                "lightgbm/lib/lib_lightgbm.so",
-            )
-        ):
-            raise ValueError("Incomplete lock or dependency set")
-
-        for name in sorted(PAYLOAD - {ENTRY}):
-            put(RUNTIME + name, protected[name])
-        index = "".join(manifest).encode()
-        ident = hashlib.sha256(index).hexdigest()
-        put("bankml/_inventory.tsv", index)
-        put("bankml/__init__.pyc", protected[ENTRY].replace(MARKER, ident.encode("ascii")))
-        notice = (
-            "Bank-Model restricted notebook runtime.\n"
-            "Original notices and licenses are included with each dependency.\n"
-            "Excludes tests, compilers, SDKs, clipboard tools, development utilities and cffi build helpers.\n"
-            "Non-modeling process, external-command and development helpers are disabled in these files:\n"
-            + "\n".join(changed)
-            + "\n\nOpenMP runtime: GCC libgomp 14.4.0, from conda-forge.\n"
-            "https://gcc.gnu.org/releases.html\nhttps://github.com/conda-forge/ctng-compilers-feedstock\n"
-            "Upstream sources with SHA-256:\n" + "\n".join(sources) + "\n"
-        )
-        put(info + "/THIRD_PARTY.txt", notice.encode())
-        put(
-            info + "/METADATA",
-            (
-                f"Metadata-Version: 2.1\nName: bank-model\nVersion: {version}\n"
-                "Summary: Bank-Model offline Jupyter runtime\nRequires-Python: ==3.10.*\n\n"
-            ).encode(),
-        )
-        put(
-            info + "/WHEEL",
-            (
-                f"Wheel-Version: 1.0\nGenerator: bankml-offline\nRoot-Is-Purelib: false\nTag: {tag}\n"
-            ).encode(),
-        )
-        writer.writerow([info + "/RECORD", "", ""])
-        archive.writestr(
-            ZipInfo(info + "/RECORD", (2026, 1, 1, 0, 0, 0)), record.getvalue().encode()
-        )
-    print(dest, dest.stat().st_size, hashlib.sha256(dest.read_bytes()).hexdigest())
-    return dest
+    return compact.build(sys.modules[__name__], arch, cache, out, local_only, version, protected)
 
 
 if __name__ == "__main__":
