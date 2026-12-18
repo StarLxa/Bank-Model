@@ -2,18 +2,20 @@
 
 在银行内网的 Jupyter 中导入客户宽表、训练模型、独立验证并批量打分。**下载一个与内核架构匹配的 `.whl`，上传到工作目录即可。** 首次使用需要离线激活。
 
-[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.5.1 示例 Notebook](examples/快速开始.ipynb)
+[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.5.2 示例 Notebook](examples/快速开始.ipynb)
 
-本页适用于 **v0.5.1**。旧版请查看 [v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
+本页适用于 **v0.5.2**。旧版请查看 [v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
 
-### 0.5.1 兼容范围
+### 0.5.2 兼容范围
 
 Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。按 **Jupyter 内核架构** 选择一个文件。可在 Notebook 中执行 `import os, sys` 和 `print(os.uname().machine, sys.version)` 查看。
 
+使用 pip 安装下表的双标签包时，最低支持 pip 19.3。请保留完整文件名，`manylinux_2_17` 和 `manylinux2014` 表示相同的 glibc 2.17 要求。直接从文件导入时无需 pip。
+
 | 内核架构 | 单文件交付包 | 约占空间 |
 | --- | --- | ---: |
-| Intel / AMD | `bank_model-0.5.1-py3-none-manylinux_2_17_x86_64.whl` | 61 MiB |
-| ARM64 | `bank_model-0.5.1-py3-none-manylinux_2_17_aarch64.whl` | 56 MiB |
+| Intel / AMD | `bank_model-0.5.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 61 MiB |
+| ARM64 | `bank_model-0.5.2-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 56 MiB |
 
 - CPython 3.10 至 3.13 会先检查当前内核。NumPy 1.26.4（3.13 使用 2.2.6）、Pandas 2.2.3、SciPy 1.15.3、LightGBM 4.6.0 和 PyArrow 20.0.0 的版本匹配且可正常导入时，优先使用当前内核。
 - 依赖缺失、版本不匹配、初始化检查时动态库加载失败、已加载的加密库不兼容，或内核是 3.6 至 3.9、3.14、3.15 时，自动切换到随包提供的 CPython 3.10.22。工作台始终显示在原内核。两条路径复用同一套许可证、界面和建模核心。
@@ -43,7 +45,8 @@ app
 import os, sys
 from pathlib import Path
 
-wheel = Path(f"bank_model-0.5.1-py3-none-manylinux_2_17_{os.uname().machine}.whl")
+arch = os.uname().machine
+wheel = Path(f"bank_model-0.5.2-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
 sys.path.insert(0, str(wheel.resolve(strict=True)))
 
 import bankml

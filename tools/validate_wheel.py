@@ -28,10 +28,12 @@ def check(path):
     if not __debug__:
         raise RuntimeError("Wheel validation requires assertions")
     match = re.fullmatch(
-        r"bank_model-(\d+\.\d+\.\d+)-(py3-none-manylinux_2_17_(aarch64|x86_64))\.whl", path.name
+        r"bank_model-(\d+\.\d+\.\d+)-py3-none-manylinux_2_17_(?P<arch>aarch64|x86_64)"
+        r"\.manylinux2014_(?P=arch)\.whl",
+        path.name,
     )
     assert match, path.name
-    version, tag, arch = match.groups()
+    version, arch = match.groups()
     info = f"bank_model-{version}.dist-info/"
     with ZipFile(path) as whl:
         files = set(whl.namelist())
@@ -39,7 +41,11 @@ def check(path):
         meta = whl.read(info + "METADATA")
         assert b"Requires-Dist:" not in meta and b"Requires-Python: >=3.6,<3.16\n" in meta
         assert f"Version: {version}\n".encode() in meta and b"Name: bank-model\n" in meta
-        assert ("Tag: " + tag + "\n").encode() in whl.read(info + "WHEEL")
+        wheel = whl.read(info + "WHEEL").decode("ascii").splitlines()
+        assert [line for line in wheel if line.startswith("Tag:")] == [
+            f"Tag: py3-none-manylinux_2_17_{arch}",
+            f"Tag: py3-none-manylinux2014_{arch}",
+        ]
         stub = whl.read("bankml/__init__.py")
         assert not DISALLOWED.search(stub)
         ast.parse(stub.decode(), feature_version=(3, 6))

@@ -359,6 +359,17 @@ def _compress(arch, group, block, cache):
     return encoded
 
 
+def wheel_metadata(version, arch):
+    # These aliases describe the same glibc 2.17 baseline. pip 19.3–20.2 only
+    # recognizes manylinux2014. The filename compresses both platform tags,
+    # while the WHEEL metadata must list them separately.
+    platforms = (f"manylinux_2_17_{arch}", f"manylinux2014_{arch}")
+    filename = f"bank_model-{version}-py3-none-{'.'.join(platforms)}.whl"
+    header = "Wheel-Version: 1.0\nGenerator: Bank-Model\nRoot-Is-Purelib: false\n"
+    tags = "".join(f"Tag: py3-none-{platform}\n" for platform in platforms)
+    return filename, (header + tags).encode("ascii")
+
+
 def build(a, arch, cache, out, local_only, version, protected):
     items = a.fetch(arch, cache, local_only)
     blobs = {}
@@ -416,8 +427,8 @@ from ._bridge import exchange
             )
             groups[group].append((key, sig))
     out.mkdir(parents=True, exist_ok=True)
-    tag = "py3-none-manylinux_2_17_" + arch
-    dest = out / f"bank_model-{version}-{tag}.whl"
+    filename, wheel_info = wheel_metadata(version, arch)
+    dest = out / filename
     meta = f"bank_model-{version}.dist-info/"
     record = io.StringIO()
     writer = csv.writer(record, lineterminator="\n")
@@ -461,14 +472,7 @@ from ._bridge import exchange
                 "Requires-Python: >=3.6,<3.16\nSummary: Bank-Model offline Jupyter workbench\n\n"
             ).encode(),
         )
-        put(
-            meta + "WHEEL",
-            (
-                "Wheel-Version: 1.0\nGenerator: Bank-Model\nRoot-Is-Purelib: false\nTag: "
-                + tag
-                + "\n"
-            ).encode(),
-        )
+        put(meta + "WHEEL", wheel_info)
         put(
             meta + "THIRD_PARTY.txt",
             (
