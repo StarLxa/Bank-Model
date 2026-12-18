@@ -55,7 +55,7 @@ elif RESTRICT:
     denied.append(DEFAULT_CACHE)
 sys.path.insert(0, WHEEL)
 import bankml
-assert bankml.__version__ == VERSION and "ui" in dir(bankml)
+assert bankml.__version__ == VERSION and {"ui", "dt_ui"}.issubset(dir(bankml))
 assert "bankml.license" not in sys.modules
 if RESTRICT:
     bankml._locations.bank_folder = ROOT.name
@@ -72,7 +72,9 @@ else:
     panel = bankml.ui()
 assert not bankml.license_status().active
 display(panel)
-assert panel.children[-1] is panel.locked
+assert panel.children[-1] is panel.locked and "Bank Model" in panel.header.value
+alt = bankml.dt_ui()
+assert alt.children[-1] is alt.locked and "Datatist Model" in alt.header.value
 panel.license_btn.click()
 assert panel.children[-1] is panel.activation
 panel.token.value = "A"*128
