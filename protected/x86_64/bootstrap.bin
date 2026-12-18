@@ -2,7 +2,7 @@
 ARCH='x86_64'
 STAMP='BANKML_INVENTORY_SHA256_________________________________________'
 VERSIONS={'lightgbm': '4.6.0', 'numpy': '1.26.4', 'pandas': '2.2.3', 'pyarrow': '20.0.0', 'scipy': '1.15.3'}
-__version__='0.5.0'
+__version__='0.5.1'
 """Choose one writable location per kernel, before unpacking native dependencies."""
 
 import os
@@ -15,6 +15,33 @@ from pathlib import Path
 class _WorkspacePaths:
     bank_parent = Path("/nfsHome/turing_jupyter_data")
     bank_folder = "OOITSSOOG"
+    # Append absolute paths here in deployment priority order. Only the last
+    # directory may be created by us. The bank must provide its own mount.
+    extra_bank_roots = ()
+
+    def bank_roots(self):
+        roots = [self.bank_parent / self.bank_folder]
+        roots.extend(Path(root) for root in self.extra_bank_roots)
+        return tuple(dict.fromkeys(roots))
+
+    def candidates(self, primary):
+        roots = self.bank_roots()
+        primary = Path(primary)
+        yield primary
+        start = roots.index(primary) + 1 if primary in roots else 0
+        yield from roots[start:]
+
+    @staticmethod
+    def prepare_root(root):
+        if not root.is_absolute() or not root.parent.is_dir():
+            raise FileNotFoundError(f"上级目录不存在或无权访问。{root.parent}")
+        if root.is_symlink():
+            raise PermissionError(f"备用目录不能是软链接。{root}")
+        if not root.is_dir():
+            root.mkdir(mode=0o700, exist_ok=True)
+        if root.is_symlink() or not root.is_dir():
+            raise PermissionError(f"工作目录不可用。{root}")
+        return root.resolve(strict=True)
 
     def __init__(self):
         self._lock = threading.RLock()
@@ -66,6 +93,38 @@ class _WorkspacePaths:
                 os.link(f.name, link)
                 link.unlink()
 
+    def _persistence_probe(self, base, licenses):
+        # Some Jupyter ACLs distinguish temporary files, SQLite journals and
+        # binary artifacts. Exercise each before publishing the machine code.
+        work = self._private(base / ".bankml-workspace", parents=False)
+        for suffix in (".parquet", ".bml"):
+            with tempfile.NamedTemporaryFile(dir=str(work), suffix=suffix) as probe:
+                probe.write(b"1")
+                probe.flush()
+        try:
+            import sqlite3
+        except ImportError:
+            # The embedded interpreter will check SQLite before opening a store.
+            return
+        # Some notebook audit hooks resolve paths relative to cwd even for
+        # directory-relative unlink calls. Always clean up by absolute path.
+        with tempfile.NamedTemporaryFile(
+            dir=str(licenses), prefix=".probe-", suffix=".sqlite3", delete=False
+        ) as probe:
+            path = Path(probe.name)
+        try:
+            db = sqlite3.connect(str(path))
+            try:
+                with db:
+                    db.execute("CREATE TABLE probe (id INTEGER)")
+                    db.execute("INSERT INTO probe VALUES (1)")
+            finally:
+                db.close()
+        except sqlite3.Error as exc:
+            raise PermissionError(f"工作目录不允许 SQLite 写入。{licenses}") from exc
+        finally:
+            path.unlink()
+
     def _default(self):
         configured = os.getenv("BANKML_CACHE_DIR")
         cache = (
@@ -80,20 +139,11 @@ class _WorkspacePaths:
         licenses = self._private(licenses, parents=True)
         self._license_probe(licenses)
         self._probe(outputs)
+        self._persistence_probe(outputs, licenses)
         return cache, licenses, None
 
-    def _bank(self, prepare):
-        parent = self.bank_parent
-        root = parent / self.bank_folder
-        if not parent.is_dir():
-            raise FileNotFoundError(f"上级目录不存在或无权访问。{parent}")
-        if root.is_symlink():
-            raise PermissionError(f"工作目录不能是软链接。{root}")
-        if not root.is_dir():
-            root.mkdir(mode=0o700, exist_ok=True)
-        if root.is_symlink() or not root.is_dir():
-            raise PermissionError(f"工作目录不可用。{root}")
-        root = root.resolve(strict=True)
+    def _bank(self, root, prepare):
+        root = self.prepare_root(root)
         self._probe(root)
         cache = self._private(root / ".bankml-cache", parents=False)
         self._probe(cache)
@@ -106,6 +156,7 @@ class _WorkspacePaths:
             sys.dont_write_bytecode = True
         sys.pycache_prefix = tempfile.tempdir = str(cache)
         try:
+            self._persistence_probe(root, licenses)
             result = prepare(cache)
         except BaseException:
             sys.pycache_prefix, tempfile.tempdir, sys.dont_write_bytecode = previous
@@ -122,15 +173,20 @@ class _WorkspacePaths:
                 selected = self._default()
                 result = prepare(selected[0])
             except (OSError, RuntimeError) as original:
-                try:
-                    selected, result = self._bank(prepare)
-                except (OSError, RuntimeError) as exc:
-                    root = self.bank_parent / self.bank_folder
+                errors = [f"默认目录不可用（{original}）"]
+                for root in self.bank_roots():
+                    try:
+                        selected, result = self._bank(root, prepare)
+                        break
+                    except (OSError, RuntimeError) as exc:
+                        errors.append(f"备用目录 {root} 不可用（{exc}）")
+                else:
                     raise PermissionError(
-                        f"默认目录不可用（{original}）。备用目录 {root} 也不可用（{exc}）。"
-                        f"请确认 {self.bank_parent} 已挂载，手动创建 {self.bank_folder} 文件夹，"
-                        "确认当前 Jupyter 账号有读写权限和足够的可用空间后重试。"
-                    ) from exc
+                        "。".join(errors)
+                        + "。请检查挂载、读写权限及剩余空间，必要时手动创建 "
+                        + " 或 ".join(root.name for root in self.bank_roots())
+                        + " 文件夹后重试。"
+                    ) from original
             self._selected = selected
             return result
 
@@ -374,6 +430,7 @@ __all__ = [  # noqa: F822 - forwarding API generated below for Python 3.6
     "activate",
     "check",
     "demo_data",
+    "dt_ui",
     "evaluate",
     "import_data",
     "inspect_data",
@@ -454,7 +511,11 @@ class _Embedded:
             raise ImportError("内置 Python 初始化失败。" + error.decode("utf-8", "replace"))
         self.active = True
         atexit.register(self.close)
-        self.request("paths", tuple(str(p) if p else None for p in _locations.select()))
+        self.request(
+            "paths",
+            tuple(str(p) if p else None for p in _locations.select()),
+            tuple(str(p) for p in _locations.bank_roots()),
+        )
 
     def request(self, op, *args):
         import ctypes
@@ -516,7 +577,7 @@ class _Views:
         if name == "bankml._client":
             module._request = self.worker.request
         if name == "bankml.notebook":
-            for alias in ("data", "core"):
+            for alias in ("data", "core", "storage"):
                 sys.modules["bankml." + alias] = sys.modules["bankml._client"]
                 globals()[alias] = sys.modules["bankml._client"]
         exec(  # noqa: S102 - only authenticated, allowlisted project views
@@ -606,7 +667,7 @@ def _ensure():
             raise ImportError(_failure) from exc
 
 
-def ui(data=None, *, valid=None, oot=None, score=None, target="target", id_col="user_id"):
+def _widget_api():
     api = _ensure()
     with _lock:
         if "ipywidgets" not in sys.modules:
@@ -618,7 +679,17 @@ def ui(data=None, *, valid=None, oot=None, score=None, target="target", id_col="
                 importlib.import_module("ipywidgets")
             finally:
                 sys.path.remove(str(folder))
-    return api.ui(data, valid=valid, oot=oot, score=score, target=target, id_col=id_col)
+    return api
+
+
+def ui(data=None, *, valid=None, oot=None, score=None, target=None, id_col=None):
+    return _widget_api().ui(data, valid=valid, oot=oot, score=score, target=target, id_col=id_col)
+
+
+def dt_ui(data=None, *, valid=None, oot=None, score=None, target=None, id_col=None):
+    return _widget_api().dt_ui(
+        data, valid=valid, oot=oot, score=score, target=target, id_col=id_col
+    )
 
 
 def _entrypoint(name):
@@ -630,7 +701,7 @@ def _entrypoint(name):
 
 
 for _name in __all__:
-    if _name not in ("LicenseError", "ui"):
+    if _name not in ("LicenseError", "ui", "dt_ui"):
         globals()[_name] = _entrypoint(_name)
 
 
