@@ -2,11 +2,11 @@
 
 在银行内网的 Jupyter 中导入客户宽表、训练模型、独立验证并批量打分。**下载一个与内核架构匹配的 `.whl`，上传到工作目录即可。** 首次使用需要离线激活。
 
-[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.5.7 示例 Notebook](examples/快速开始.ipynb)
+[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.5.8 示例 Notebook](examples/快速开始.ipynb)
 
-本页适用于 **v0.5.7**。旧版请查看 [v0.5.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.6/README.md)、[v0.5.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.5/README.md)、[v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
+本页适用于 **v0.5.8**。旧版请查看 [v0.5.7 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.7/README.md)、[v0.5.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.6/README.md)、[v0.5.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.5/README.md)、[v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
 
-### 0.5.7 兼容范围
+### 0.5.8 兼容范围
 
 Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。按 **Jupyter 内核架构** 选择一个文件。可在 Notebook 中执行 `import os, sys` 和 `print(os.uname().machine, sys.version)` 查看。
 
@@ -14,8 +14,8 @@ Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。�
 
 | 内核架构 | 单文件交付包 | 约占空间 |
 | --- | --- | ---: |
-| Intel / AMD | `bank_model-0.5.7-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 61 MiB |
-| ARM64 | `bank_model-0.5.7-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 56 MiB |
+| Intel / AMD | `bank_model-0.5.8-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 61 MiB |
+| ARM64 | `bank_model-0.5.8-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 56 MiB |
 
 - CPython 3.10 至 3.13 会先检查当前内核。NumPy 1.26.4（3.13 使用 2.2.6）、Pandas 2.2.3、SciPy 1.15.3、LightGBM 4.6.0 和 PyArrow 20.0.0 的版本匹配且可正常导入时，优先使用当前内核。
 - 依赖缺失、版本不匹配、初始化检查时动态库加载失败、已加载的加密库不兼容，或内核是 3.6 至 3.9、3.14、3.15 时，自动切换到随包提供的 CPython 3.10.22。工作台始终显示在原内核。两条路径复用同一套许可证、界面和建模核心。
@@ -48,7 +48,7 @@ import os, sys
 from pathlib import Path
 
 arch = os.uname().machine
-wheel = Path(f"bank_model-0.5.7-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
+wheel = Path(f"bank_model-0.5.8-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
 sys.path.insert(0, str(wheel.resolve(strict=True)))
 
 import bankml
@@ -75,7 +75,7 @@ app
 
 ## 训练档位
 
-自 v0.5.6 起，每个训练任务均可单独选档。两个界面共用同一授权项目的默认档位，修改默认值只影响之后新建的任务。任务详情显示实际使用的档位。重新训练沿用原选择，Auto 会重新评估资源。升级前的历史任务按 Auto 处理，已保存的模型不会自动重训。
+自 v0.5.6 起，每个训练任务均可单独选档。两个界面共用同一授权项目的默认档位，修改默认值只影响之后新建的任务。任务详情显示实际使用的档位。重新训练沿用原选择，Auto 会重新评估资源。未记录档位的旧任务按 Auto 处理，已保存的模型不会自动重训。
 
 | 训练档位 | 适用场景 |
 | --- | --- |
@@ -86,7 +86,19 @@ app
 | Extra High（K） | 保留全部特征，分批构建同一份训练数据，需要临时磁盘空间 |
 | Max（F） | 保留全部特征，构建完整矩阵，必要时使用临时文件映射 |
 
-所有档位都使用全部训练样本拟合和回评。筛选只使用训练集，验证和打分仍按原输入字段集合检查。手动指定的档位不会自动换档。若资源不足，请检查工作目录剩余空间和内核可用内存，或使用 Auto。
+所有档位默认全量训练，回评始终覆盖原始训练集。筛选只使用训练集，验证和打分仍按原输入字段集合检查。手动指定的档位不会自动换档。若资源不足，请检查工作目录剩余空间和内核可用内存，或使用 Auto。
+
+## 训练样本与回评
+
+**新建训练任务** 中的 **固定正负样本比例为 1:20** 默认关闭。只有训练集含正样本，且负样本数严格超过正样本数的 20 倍时才可勾选。开启后保留所有正样本，按固定种子从全表负样本中随机抽取 20 倍的行数，每行最多抽取一次。工作副本不变。重新训练沿用原设置，升级前的任务继续全量训练。
+
+例如，原表有 100 行正样本、5,900 行负样本。开启后用 2,100 行选档、筛选和训练，按原表 6,000 行分批预测并计算训练集 AUC、KS、Lift 和正样本率。独立验证、打分仍使用对应表的全部行。改变训练样本比例可能改变分数分布，未校准的分数不宜直接当作真实发生概率。
+
+## 运行日志和资源用量
+
+- 工作台下方的 **运行日志** 最多显示 5 行，可滚动查看最近 1,000 条记录。回到底部后继续跟随新消息，可收起或清空。日志只在当前工作台保留。
+- 工行 Hive 和 HDFS 调用期间，工作台提取图灵接口调用线程的 Python 标准输出和错误输出中的状态、进度和耗时，合并连续心跳，省略数据预览、查询语句和路径。平台自行展示的内容、其他线程或进程的输出可能仍出现在单元格中。
+- 页脚右侧优先显示容器 CPU 用量占可用核数的比例和内存用量。任务执行时约每 2 秒刷新，空闲时约每 5 秒刷新。无法读取容器指标时，分别尝试显示当前内核消耗的 CPU 核数和常驻内存，无法获取的项目自动隐藏。
 
 ## 数据导入与正样本比例
 
