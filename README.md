@@ -2,11 +2,11 @@
 
 在银行内网的 Jupyter 中导入客户宽表、训练模型、独立验证并批量打分。**下载一个与内核架构匹配的 `.whl`，上传到工作目录即可。** 首次使用需要离线激活。
 
-[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.6.0 示例 Notebook](examples/快速开始.ipynb)
+[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.6.1 示例 Notebook](examples/快速开始.ipynb)
 
-本页适用于 **v0.6.0**。旧版请查看 [v0.5.8 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.8/README.md)、[v0.5.7 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.7/README.md)、[v0.5.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.6/README.md)、[v0.5.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.5/README.md)、[v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
+本页适用于 **v0.6.1**。旧版请查看 [v0.6.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.0/README.md)、[v0.5.8 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.8/README.md)、[v0.5.7 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.7/README.md)、[v0.5.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.6/README.md)、[v0.5.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.5/README.md)、[v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
 
-### 0.6.0 兼容范围
+### 0.6.1 兼容范围
 
 Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。按 **Jupyter 内核架构** 选择一个文件。可在 Notebook 中执行 `import os, sys` 和 `print(os.uname().machine, sys.version)` 查看。
 
@@ -14,8 +14,8 @@ Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。�
 
 | 内核架构 | 单文件交付包 | 约占空间 |
 | --- | --- | ---: |
-| Intel / AMD | `bank_model-0.6.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 61 MiB |
-| ARM64 | `bank_model-0.6.0-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 56 MiB |
+| Intel / AMD | `bank_model-0.6.1-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 61 MiB |
+| ARM64 | `bank_model-0.6.1-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 56 MiB |
 
 - CPython 3.10 至 3.13 会先检查当前内核。NumPy 1.26.4（3.13 使用 2.2.6）、Pandas 2.2.3、SciPy 1.15.3、LightGBM 4.6.0 和 PyArrow 20.0.0 的版本匹配且可正常导入时，优先使用当前内核。
 - 依赖缺失、版本不匹配、初始化检查时动态库加载失败、已加载的加密库不兼容，或内核是 3.6 至 3.9、3.14、3.15 时，自动切换到随包提供的 CPython 3.10.22。工作台始终显示在原内核。两条路径复用同一套许可证、界面和建模核心。
@@ -48,7 +48,7 @@ import os, sys
 from pathlib import Path
 
 arch = os.uname().machine
-wheel = Path(f"bank_model-0.6.0-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
+wheel = Path(f"bank_model-0.6.1-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
 sys.path.insert(0, str(wheel.resolve(strict=True)))
 
 import bankml
@@ -97,7 +97,8 @@ app
 ## 运行日志和资源用量
 
 - 工作台下方的 **运行日志** 最多显示 5 行，可滚动查看最近 1,000 条记录。回到底部后继续跟随新消息，可收起或清空。日志只在当前工作台保留。
-- 工行 Hive 和 HDFS 调用期间，工作台提取图灵接口调用线程的 Python 标准输出和错误输出中的状态、进度和耗时，合并连续心跳，省略数据预览、查询语句和路径。平台自行展示的内容、其他线程或进程的输出可能仍出现在单元格中。
+- 工行 Hive、HDFS 下载和打分写入 Hive 时，运行日志仅显示可识别的状态、进度和耗时，连续心跳合并显示。图灵接口通过标准输出和错误输出发送的 Spark 表格、路径和原始日志会被过滤。若内核不允许隔离底层输出，工作台会在调用接口前提示。
+- 接口运行时，其他单元格的普通 Python 打印仍可用。同一内核中其他程序同时直接写到底层标准输出或错误输出的内容也可能被省略。平台独立展示的消息及平台日志仍由行方管理。
 - 页脚右侧优先显示容器 CPU 用量占可用核数的比例和内存用量。任务执行时约每 2 秒刷新，空闲时约每 5 秒刷新。无法读取容器指标时，分别尝试显示当前内核消耗的 CPU 核数和常驻内存，无法获取的项目自动隐藏。
 
 ## 数据导入与正样本比例
