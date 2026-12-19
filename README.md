@@ -2,11 +2,11 @@
 
 在银行内网的 Jupyter 中导入客户宽表、训练模型、独立验证并批量打分。**下载一个与内核架构匹配的 `.whl`，上传到工作目录即可。** 首次使用需要离线激活。
 
-[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.5.6 示例 Notebook](examples/快速开始.ipynb)
+[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.5.7 示例 Notebook](examples/快速开始.ipynb)
 
-本页适用于 **v0.5.6**。旧版请查看 [v0.5.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.5/README.md)、[v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
+本页适用于 **v0.5.7**。旧版请查看 [v0.5.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.6/README.md)、[v0.5.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.5/README.md)、[v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
 
-### 0.5.6 兼容范围
+### 0.5.7 兼容范围
 
 Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。按 **Jupyter 内核架构** 选择一个文件。可在 Notebook 中执行 `import os, sys` 和 `print(os.uname().machine, sys.version)` 查看。
 
@@ -14,8 +14,8 @@ Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。�
 
 | 内核架构 | 单文件交付包 | 约占空间 |
 | --- | --- | ---: |
-| Intel / AMD | `bank_model-0.5.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 61 MiB |
-| ARM64 | `bank_model-0.5.6-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 56 MiB |
+| Intel / AMD | `bank_model-0.5.7-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 61 MiB |
+| ARM64 | `bank_model-0.5.7-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 56 MiB |
 
 - CPython 3.10 至 3.13 会先检查当前内核。NumPy 1.26.4（3.13 使用 2.2.6）、Pandas 2.2.3、SciPy 1.15.3、LightGBM 4.6.0 和 PyArrow 20.0.0 的版本匹配且可正常导入时，优先使用当前内核。
 - 依赖缺失、版本不匹配、初始化检查时动态库加载失败、已加载的加密库不兼容，或内核是 3.6 至 3.9、3.14、3.15 时，自动切换到随包提供的 CPython 3.10.22。工作台始终显示在原内核。两条路径复用同一套许可证、界面和建模核心。
@@ -48,7 +48,7 @@ import os, sys
 from pathlib import Path
 
 arch = os.uname().machine
-wheel = Path(f"bank_model-0.5.6-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
+wheel = Path(f"bank_model-0.5.7-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
 sys.path.insert(0, str(wheel.resolve(strict=True)))
 
 import bankml
@@ -75,7 +75,7 @@ app
 
 ## 训练档位
 
-v0.5.6 支持在每个训练任务中单独选档。两个界面共用同一授权项目的默认档位，修改默认值只影响之后新建的任务。任务详情显示实际使用的档位。重新训练沿用原选择，Auto 会重新评估资源。升级前的历史任务按 Auto 处理，已保存的模型不会自动重训。
+自 v0.5.6 起，每个训练任务均可单独选档。两个界面共用同一授权项目的默认档位，修改默认值只影响之后新建的任务。任务详情显示实际使用的档位。重新训练沿用原选择，Auto 会重新评估资源。升级前的历史任务按 Auto 处理，已保存的模型不会自动重训。
 
 | 训练档位 | 适用场景 |
 | --- | --- |
@@ -96,11 +96,17 @@ v0.5.6 支持在每个训练任务中单独选档。两个界面共用同一授�
 
 导入时会分批检查全部数据，为工作副本和分批训练缓存中的每列特征选择整数、定点数（1 至 4 位小数）或浮点数。还原值须与解析后的 `float64` 逐位一致，缺失位置保留。无法无损缩小的列保留双精度。实际节省的空间取决于数据分布。
 
-在提供图灵读取接口的非 Spark 内核中，两个界面会按可用接口增加 Hive 和 HDFS 选项。远程读取需要平台的访问权限。请先在 **设置** 中确认客户编号和目标字段。
+### 文件路径、Hive 和 HDFS
 
-- **单表导入** 支持填写 Hive 的 `库名.表名` 或一条只读 SELECT 查询，可使用 WITH。HDFS 支持带表头的 UTF-8 CSV 和 Parquet，按格式选择入口，每行填写一个完整的 `hdfs://` 文件地址。多文件需字段一致。
+在 **数据 → 导入** 选择来源。请先在 **设置** 中确认客户编号和目标字段。图灵非 Spark 内核中，两套界面按平台可用接口显示 Hive 和 HDFS。远程读取仍需平台授权。
+
+- **文件路径** 可填单个文件或目录。也可以选择 Notebook 中的 DataFrame。
+- **Hive** 在一个输入框填写 `库名.表名` 或一条只读 `SELECT` / `WITH` 查询。输入时只检查语法形式，任务开始后才调用平台下载接口。
+- **HDFS** 每行填写一个完整的 `hdfs://` 路径，无需选择格式。若平台不支持直接下载远端目录，请逐行填写分片地址。程序按路径提示选择可用接口，读取失败或无数据文件时可尝试另一接口。实际格式由下载内容决定。
+- **格式识别** 三种来源均支持单个文件和多层嵌套目录。支持带表头的 UTF-8 逗号分隔 CSV 和 Parquet，无需特定后缀。每个路径单独统计，训练表与目标表各自识别。分片字段须一致，允许列顺序不同。
+- **目录统计** 递归统计各层文件数，排除隐藏项、`_SUCCESS`、`.crc` 及常见平台元数据。其余文件均计入分母，包括未识别的文件。只导入占比严格超过 51% 的格式。余下文件跳过，数量显示在完成提示及数据列表中。100 个文件中有 52 个 CSV 时只读这 52 个，有 51 个 CSV 和 49 个 Parquet 时停止并提示。含未完成写入标记或软链接时停止导入。
 - **合并训练集** 可为训练数据和目标数据分别选择 Hive 或 HDFS。目标表必须恰好有客户编号与目标字段两列，目标值为 0 或 1。重复客户的目标值一致时合并为一条，冲突时报错。训练表按原顺序只保留匹配行，已有的目标列由目标表替换。未匹配的客户会被排除，训练表内的重复行会保留。
-- 下载和合并在平台指定目录完成。导入结束会清理本次中转文件。合并模式仅保存合并后的工作副本，不修改原始表。工作台用查询摘要标识自定义 SQL 数据来源，平台自身的日志和 Notebook 保存规则仍然适用。
+- 下载和合并在平台指定目录完成。无论导入成功或失败，都会清理本次中转文件。合并模式仅保存合并后的工作副本，不修改原始表。工作台用查询摘要标识自定义 SQL 数据来源，平台自身的日志和 Notebook 保存规则仍然适用。
 
 ## 工作副本与数据保护
 
