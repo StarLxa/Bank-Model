@@ -174,6 +174,7 @@ MODULES = frozenset(
         "_entry",
         "_bridge",
         "_client",
+        "_customers",
         "_license_format",
         "_public",
         "_turing",
