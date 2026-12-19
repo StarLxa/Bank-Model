@@ -39,6 +39,11 @@ jobs:
           set -euo pipefail
           test "$(uname -m)" = "$ARCH"
           cmp protected/x86_64/VERSION protected/aarch64/VERSION
+          # Use the exact GPL notice shipped in the repository, even on a cold runner.
+          mkdir -p build/upstream
+          ln tools/notices/gpl-3.0.txt build/upstream/gpl-3.0.txt
+          awk '$2 ~ /\/gpl-3[.]0[.]txt$/ {print $1 "  build/upstream/gpl-3.0.txt"}' tools/sources.lock \
+            | sha256sum --strict --check -
           python -m pip install --only-binary=:all: zstandard==0.25.0 pyelftools==0.32 patchelf==0.19.3.0
           if ! command -v llvm-objcopy >/dev/null; then
             sudo apt-get update
