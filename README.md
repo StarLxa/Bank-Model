@@ -2,11 +2,11 @@
 
 在银行内网的 Jupyter 中导入客户宽表、训练模型、独立验证并批量打分。**下载一个与内核架构匹配的 `.whl`，上传到工作目录即可。** 首次使用需要离线激活。
 
-[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.6.1 示例 Notebook](examples/快速开始.ipynb)
+[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.6.2 示例 Notebook](examples/快速开始.ipynb)
 
-本页适用于 **v0.6.1**。旧版请查看 [v0.6.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.0/README.md)、[v0.5.8 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.8/README.md)、[v0.5.7 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.7/README.md)、[v0.5.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.6/README.md)、[v0.5.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.5/README.md)、[v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
+本页适用于 **v0.6.2**。旧版请查看 [v0.6.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.1/README.md)、[v0.6.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.0/README.md)、[v0.5.8 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.8/README.md)、[v0.5.7 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.7/README.md)、[v0.5.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.6/README.md)、[v0.5.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.5/README.md)、[v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
 
-### 0.6.1 兼容范围
+### 0.6.2 兼容范围
 
 Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。按 **Jupyter 内核架构** 选择一个文件。可在 Notebook 中执行 `import os, sys` 和 `print(os.uname().machine, sys.version)` 查看。
 
@@ -14,8 +14,8 @@ Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。�
 
 | 内核架构 | 单文件交付包 | 约占空间 |
 | --- | --- | ---: |
-| Intel / AMD | `bank_model-0.6.1-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 61 MiB |
-| ARM64 | `bank_model-0.6.1-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 56 MiB |
+| Intel / AMD | `bank_model-0.6.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 61 MiB |
+| ARM64 | `bank_model-0.6.2-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 56 MiB |
 
 - CPython 3.10 至 3.13 会先检查当前内核。NumPy 1.26.4（3.13 使用 2.2.6）、Pandas 2.2.3、SciPy 1.15.3、LightGBM 4.6.0 和 PyArrow 20.0.0 的版本匹配且可正常导入时，优先使用当前内核。
 - 依赖缺失、版本不匹配、初始化检查时动态库加载失败、已加载的加密库不兼容，或内核是 3.6 至 3.9、3.14、3.15 时，自动切换到随包提供的 CPython 3.10.22。工作台始终显示在原内核。两条路径复用同一套许可证、界面和建模核心。
@@ -48,7 +48,7 @@ import os, sys
 from pathlib import Path
 
 arch = os.uname().machine
-wheel = Path(f"bank_model-0.6.1-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
+wheel = Path(f"bank_model-0.6.2-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
 sys.path.insert(0, str(wheel.resolve(strict=True)))
 
 import bankml
@@ -128,10 +128,21 @@ app
 在 **数据 → 导入** 选择来源。请先在 **设置** 中确认客户编号和目标字段。图灵非 Spark 内核中，两套界面按平台可用接口显示 Hive 和 HDFS。远程读取仍需平台授权。
 
 - **文件路径** 可填单个文件或目录。也可以选择 Notebook 中的 DataFrame。
-- **Hive** 在一个输入框填写 `库名.表名` 或一条只读 `SELECT` / `WITH` 查询。输入时只检查语法形式，任务开始后才调用平台下载接口。 下载默认使用 `mode='cluster'`，按图灵文档示例配置 4 个执行器，驱动和每个执行器均为 4 核、4G。
-- **HDFS** 每行填写一个完整的 `hdfs://` 路径，无需选择格式。若平台不支持直接下载远端目录，请逐行填写分片地址。程序按路径提示选择可用接口，读取失败或无数据文件时可尝试另一接口。实际格式由下载内容决定。 两个 HDFS 读取接口按平台签名传入路径，无 `mode` 参数。
-- **格式识别** 三种来源均支持单个文件和多层嵌套目录。支持带表头的 UTF-8 逗号分隔 CSV 和 Parquet，无需特定后缀。每个路径单独统计，训练表与目标表各自识别。分片字段须一致，允许列顺序不同。
-- **目录统计** 递归统计各层文件数，排除隐藏项、`_SUCCESS`、`.crc` 及常见平台元数据。其余文件均计入分母，包括未识别的文件。只导入占比严格超过 51% 的格式。余下文件跳过，数量显示在完成提示及数据列表中。100 个文件中有 52 个 CSV 时只读这 52 个，有 51 个 CSV 和 49 个 Parquet 时停止并提示。含未完成写入标记或软链接时停止导入。
+- **Hive** 在一个输入框填写 `库名.表名` 或一条只读 `SELECT` / `WITH` 查询。输入时只检查语法形式，任务开始后才调用平台下载接口。下载默认使用 `mode='cluster'`，按图灵文档示例配置 4 个执行器，驱动和每个执行器均为 4 核、4G。
+- **HDFS → CSV** 每行填一个完整的 `hdfs://` 路径。默认使用原有图灵读取接口，无需建表或提供字段定义。平台不支持目录时可逐行填写分片地址。工作台按路径提示选择接口，读取失败或没有数据文件时可尝试另一个接口，按实际导出内容识别格式。
+- **HDFS → Parquet** 每行填一个存放 Parquet 文件的 HDFS 目录。填写有建表权限的 Hive 数据库名，粘贴特征加工平台提供的字段定义，保留最外层括号。多条目录共用一份定义。工作台自动去掉普通字段名的反引号、将 `LONG` 转为 `BIGINT`，保留字段顺序及 `DECIMAL(20,6)` 等类型。输入时只在本地检查。下次选择 Parquet 时会带入本项目上一次成功导入的数据库和字段定义，请核对后再提交。
+
+  ```sql
+  (
+      `cust_id` string,
+      `age` int,
+      `trans_cnt` long
+  )
+  ```
+
+  确认导入后，程序通过 `tp.create_hive_table` 在指定库为每个目录注册一张名称唯一的 `tmp_bm_…` 外部表，再通过 `tp.download` 在集群执行 `SELECT * FROM 库名.表名` 全量下载。外部表保留在 Hive 中，不改写 HDFS 源数据。该选项需要两个接口同时可用。下载结果按 Parquet 逐个核对分片和字段顺序，缺少数据文件、混有其他格式或字段不符时整次导入失败，不会自动重试 CSV。
+- **格式识别** 文件路径、Hive 和 HDFS 的 CSV 方式均支持单个文件和多层嵌套目录。支持带表头的 UTF-8 逗号分隔 CSV 和 Parquet，无需特定后缀。每个路径单独统计，训练表与目标表各自识别。分片字段须一致，允许列顺序不同。
+- **目录统计** 除明确选择 HDFS → Parquet 的全量下载外，递归统计各层文件数，排除隐藏项、`_SUCCESS`、`.crc` 及常见平台元数据。其余文件均计入分母，包括未识别的文件。只导入占比严格超过 51% 的格式。余下文件跳过，数量显示在完成提示及数据列表中。100 个文件中有 52 个 CSV 时只读这 52 个，有 51 个 CSV 和 49 个 Parquet 时停止并提示。含未完成写入标记或软链接时停止导入。
 - **中转与内存**　使用图灵接口时，中转和导入的工作副本只写入平台指定的数据目录。失败时提示。多条 HDFS 路径逐一下载、分批转换并清理原始中转文件，所有分片校验成功后统一登记。单次 Hive 查询或单条 HDFS 路径需要先由平台完成导出，平台的内部内存和磁盘用量由行方接口决定。工作台按批读取导出文件，只记录自定义 SQL 的摘要。平台自身的日志和 Notebook 保存规则仍然适用。
 
 ### 打分写入图灵 Hive
