@@ -303,6 +303,33 @@ def dependencies(a, items, arch, add):
                 if package in ("ipywidgets", "comm"):
                     prefix = "legacy" if path.name.startswith("ipywidgets-7.") else "widgets"
                     add("all", prefix + "/" + name, data)
+                elif package == "xgboost":
+                    # CPU manylinux2014 wheels use a vendored OpenMP SONAME.
+                    # Both routes must share the existing OpenMP thread budget.
+                    if name == "xgboost/lib/libxgboost.so":
+                        soname = re.search(rb"libgomp-[0-9a-f]+\.so\.1\.0\.0", data)
+                        if not soname:
+                            raise ValueError("Unexpected XGBoost OpenMP dependency")
+                        data = _library(
+                            data, ["--replace-needed", soname[0].decode(), "libgomp.so.1"]
+                        )
+                        add("native", "deps/" + name, data)
+                        add("embedded", "deps/" + name, _private_cpp(data))
+                    elif name == "xgboost/core.py":
+                        loader = b"ctypes.cdll.LoadLibrary(lib_path)"
+                        if data.count(loader) != 1:
+                            raise ValueError("Unexpected XGBoost loader")
+                        add("native", "deps/" + name, data)
+                        add(
+                            "embedded",
+                            "deps/" + name,
+                            data.replace(
+                                loader,
+                                b"ctypes.CDLL(lib_path, mode=os.RTLD_NOW | os.RTLD_DEEPBIND)",
+                            ),
+                        )
+                    else:
+                        add("all", "deps/" + name, data)
                 elif package in ("cryptography", "cffi"):
                     versions = re.findall(r"cp(31[0-3])-cp", path.name)
                     if not versions or versions[0] == "310":

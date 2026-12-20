@@ -132,6 +132,7 @@ def check(path):
                 "widgets/ipywidgets/__init__.py",
                 "legacy/ipywidgets/__init__.py",
                 "deps/cryptography/__init__.py",
+                "deps/xgboost/lib/libxgboost.so",
             } <= paths
             if route == "embedded":
                 assert {

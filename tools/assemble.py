@@ -29,6 +29,8 @@ SKIP = (
     "scipy/special/_precompute/",
     "pandas.libs/",
     "pyarrow/include/",
+    "xgboost/testing/",
+    "xgboost.libs/",
 )
 FUNCTIONS = {
     "numpy/testing/_private/utils.py": {"check_support_sve": "return False"},
@@ -175,6 +177,9 @@ MODULES = frozenset(
         "_bridge",
         "_client",
         "_customers",
+        "_ranking",
+        "_tiers",
+        "_tuning",
         "_license_format",
         "_public",
         "_turing",
