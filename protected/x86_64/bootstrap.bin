@@ -2,7 +2,7 @@
 ARCH='x86_64'
 STAMP='BANKML_INVENTORY_SHA256_________________________________________'
 VERSIONS={'lightgbm': '4.6.0', 'numpy': '1.26.4', 'pandas': '2.2.3', 'pyarrow': '20.0.0', 'scipy': '1.15.3'}
-__version__='0.6.6'
+__version__='0.6.7'
 """Choose one writable location per kernel, before unpacking native dependencies."""
 
 import importlib.util
