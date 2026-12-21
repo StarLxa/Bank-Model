@@ -2,7 +2,7 @@
 ARCH='aarch64'
 STAMP='BANKML_INVENTORY_SHA256_________________________________________'
 VERSIONS={'lightgbm': '4.6.0', 'numpy': '1.26.4', 'pandas': '2.2.3', 'pyarrow': '20.0.0', 'scipy': '1.15.3'}
-__version__='0.6.5'
+__version__='0.6.6'
 """Choose one writable location per kernel, before unpacking native dependencies."""
 
 import importlib.util
@@ -662,7 +662,7 @@ class _Views:
         if name == "bankml._client":
             module._request = self.worker.request
         if name == "bankml.notebook":
-            for alias in ("data", "core", "storage", "_cleanup"):
+            for alias in ("data", "core", "storage", "_cleanup", "_config"):
                 sys.modules["bankml." + alias] = sys.modules["bankml._client"]
                 globals()[alias] = sys.modules["bankml._client"]
         exec(  # noqa: S102 - only authenticated, allowlisted project views
