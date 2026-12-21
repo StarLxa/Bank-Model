@@ -2,9 +2,10 @@
 ARCH='x86_64'
 STAMP='BANKML_INVENTORY_SHA256_________________________________________'
 VERSIONS={'lightgbm': '4.6.0', 'numpy': '1.26.4', 'pandas': '2.2.3', 'pyarrow': '20.0.0', 'scipy': '1.15.3'}
-__version__='0.6.4'
+__version__='0.6.5'
 """Choose one writable location per kernel, before unpacking native dependencies."""
 
+import importlib.util
 import os
 import sys
 import tempfile
@@ -19,12 +20,44 @@ class _WorkspacePaths:
     # directory may be created by us. The bank must provide its own mount.
     extra_bank_roots = ()
 
+    @property
+    def turing_root(self):
+        return self.bank_parent / self.bank_folder
+
+    def _turing_host(self):
+        # Check before _default() can create a directory, probe SQLite or
+        # unpack a runtime. The TP module need not have been imported yet.
+        if sys.modules.get("turingPythonLib") is not None:
+            return True
+        code = self.bank_parent.parent / "turing_jupyter_code"
+        if self.bank_parent.exists() or self.bank_parent.is_symlink() or code.is_dir():
+            return True
+        cwd = Path.cwd()
+        if (
+            cwd in (self.bank_parent, code)
+            or self.bank_parent in cwd.parents
+            or code in cwd.parents
+        ):
+            return True
+        try:
+            return importlib.util.find_spec("turingPythonLib") is not None
+        except (ImportError, AttributeError, ValueError):
+            return False
+
+    def turing(self):
+        return self.select()[2] == self.turing_root
+
     def bank_roots(self):
-        roots = [self.bank_parent / self.bank_folder]
+        roots = [self.turing_root]
+        if self._selected is not None and self._selected[2] == self.turing_root:
+            return tuple(roots)
         roots.extend(Path(root) for root in self.extra_bank_roots)
         return tuple(dict.fromkeys(roots))
 
     def candidates(self, primary):
+        if self._selected is not None and self._selected[2] == self.turing_root:
+            yield self.turing_root
+            return
         roots = self.bank_roots()
         primary = Path(primary)
         yield primary
@@ -59,6 +92,28 @@ class _WorkspacePaths:
         if not (current / "machine").exists() and (old / "machine").is_file():
             return old
         return current
+
+    def legacy_license_dirs(self):
+        """Read-only search locations for pre-0.6.5 Turing installations."""
+        home = Path.home() / ".local/share"
+        return tuple(
+            dict.fromkeys(
+                (
+                    self.turing_root / ".bankml-license",
+                    self.bank_parent.parent / "turing_jupyter_code/.bankml-license",
+                    self._default_license(),
+                    home / "bank-model/license",
+                    home / "datatist-bank-m/license",
+                )
+            )
+        )
+
+    def legacy_work_dirs(self):
+        code = self.bank_parent.parent / "turing_jupyter_code"
+        roots = [self.turing_root, code, Path.home()]
+        if code in Path.cwd().parents:
+            roots.append(Path.cwd())
+        return tuple(dict.fromkeys(roots))
 
     @staticmethod
     def _private(path, parents):
@@ -143,6 +198,9 @@ class _WorkspacePaths:
         return cache, licenses, None
 
     def _bank(self, root, prepare):
+        strict = root == self.turing_root
+        if strict and root.parent.resolve() != root.parent:
+            raise PermissionError("图灵挂载目录不能经过软链接。")
         root = self.prepare_root(root)
         self._probe(root)
         cache = self._private(root / ".bankml-cache", parents=False)
@@ -156,7 +214,18 @@ class _WorkspacePaths:
             sys.dont_write_bytecode = True
         sys.pycache_prefix = tempfile.tempdir = str(cache)
         try:
-            self._persistence_probe(root, licenses)
+            database = self._private(root / ".bankml-database", False) if strict else licenses
+            self._persistence_probe(root, database)
+            if strict:
+                # Compare CSV mtimes to the very first launch on this mount.
+                # The marker uses the file server's clock, not the kernel's.
+                marker = database / ".legacy-cutoff"
+                try:
+                    with marker.open("xb"):
+                        pass
+                except FileExistsError:
+                    if marker.is_symlink() or not marker.is_file():
+                        raise PermissionError("图灵工作目录标记异常。") from None
             result = prepare(cache)
         except BaseException:
             sys.pycache_prefix, tempfile.tempdir, sys.dont_write_bytecode = previous
@@ -169,6 +238,16 @@ class _WorkspacePaths:
         with self._lock:
             if self._selected is not None:
                 return prepare(self.select()[0])
+            if self._turing_host():
+                root = self.turing_root
+                try:
+                    self._selected, result = self._bank(root, prepare)
+                except (OSError, RuntimeError) as exc:
+                    raise PermissionError(
+                        f"图灵工作目录不可用（{root}）{exc}。请检查挂载、权限和空间，"
+                        f"必要时手动创建 {root.name}。不会改用其他目录。"
+                    ) from exc
+                return result
             try:
                 selected = self._default()
                 result = prepare(selected[0])
@@ -195,11 +274,16 @@ class _WorkspacePaths:
             if self._selected is None:
                 self.initialize(lambda cache: None)
             cache, licenses, root = self._selected
+            if root is None and sys.modules.get("turingPythonLib") is not None:
+                raise PermissionError("启动后检测到图灵环境，请重启内核以切换到图灵工作目录。")
             if root is not None:
                 st = root.lstat()
                 if root.is_symlink() or (st.st_dev, st.st_ino) != self._identity:
                     raise PermissionError(f"工作目录已变化，请重启内核。{root}")
-                for folder in (cache, licenses):
+                folders = [cache, licenses]
+                if root == self.turing_root:
+                    folders.extend((root / ".bankml-database", root / ".bankml-workspace"))
+                for folder in folders:
                     if folder.is_symlink() or not folder.is_dir() or folder.resolve() != folder:
                         raise PermissionError(f"工作子目录已变化，请检查目录并重启内核。{folder}")
             return cache, licenses, root
@@ -331,7 +415,8 @@ def reconstruct(lib, stream, seq, need, root):
 
 
 def prepare(root, choice):
-    target = root / ("runtime-" + choice + "-" + STAMP[:20])
+    prefix = "runtime-turing-" if root.name == ".bankml-cache" else "runtime-"
+    target = root / (prefix + choice + "-" + STAMP[:20])
     z = getattr(__loader__, "archive", None)
     bundle = zipfile.ZipFile(z) if z else None
 
@@ -577,7 +662,7 @@ class _Views:
         if name == "bankml._client":
             module._request = self.worker.request
         if name == "bankml.notebook":
-            for alias in ("data", "core", "storage"):
+            for alias in ("data", "core", "storage", "_cleanup"):
                 sys.modules["bankml." + alias] = sys.modules["bankml._client"]
                 globals()[alias] = sys.modules["bankml._client"]
         exec(  # noqa: S102 - only authenticated, allowlisted project views
