@@ -177,6 +177,7 @@ MODULES = frozenset(
         "_bridge",
         "_client",
         "_cleanup",
+        "_config",
         "_restore",
         "_customers",
         "_ranking",
