@@ -2,11 +2,11 @@
 
 在银行内网的 Jupyter 中导入客户宽表、训练模型、独立验证并批量打分。**下载一个与内核架构匹配的 `.whl`，上传到工作目录即可。** 首次使用需要离线激活。
 
-[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.6.6 示例 Notebook](examples/快速开始.ipynb)
+[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.6.7 示例 Notebook](examples/快速开始.ipynb)
 
-本页适用于 **v0.6.6**。旧版请查看 [v0.6.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.5/README.md)、[v0.6.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.4/README.md)、[v0.6.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.3/README.md)、[v0.6.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.2/README.md)、[v0.6.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.1/README.md)、[v0.6.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.0/README.md)、[v0.5.8 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.8/README.md)、[v0.5.7 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.7/README.md)、[v0.5.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.6/README.md)、[v0.5.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.5/README.md)、[v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
+本页适用于 **v0.6.7**。旧版请查看 [v0.6.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.6/README.md)、[v0.6.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.5/README.md)、[v0.6.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.4/README.md)、[v0.6.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.3/README.md)、[v0.6.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.2/README.md)、[v0.6.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.1/README.md)、[v0.6.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.0/README.md)、[v0.5.8 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.8/README.md)、[v0.5.7 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.7/README.md)、[v0.5.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.6/README.md)、[v0.5.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.5/README.md)、[v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
 
-### 0.6.6 兼容范围
+### 0.6.7 兼容范围
 
 Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。按 **Jupyter 内核架构** 选择一个文件。可在 Notebook 中执行 `import os, sys` 和 `print(os.uname().machine, sys.version)` 查看。
 
@@ -14,8 +14,8 @@ Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。�
 
 | 内核架构 | 单文件交付包 | 约占空间 |
 | --- | --- | ---: |
-| Intel / AMD | `bank_model-0.6.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 66 MiB |
-| ARM64 | `bank_model-0.6.6-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 61 MiB |
+| Intel / AMD | `bank_model-0.6.7-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 66 MiB |
+| ARM64 | `bank_model-0.6.7-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 61 MiB |
 
 - CPython 3.10 至 3.13 会先检查当前内核。NumPy 1.26.4（3.13 使用 2.2.6）、Pandas 2.2.3、SciPy 1.15.3、LightGBM 4.6.0 和 PyArrow 20.0.0 的版本匹配且可正常导入时，优先使用当前内核。
 - 依赖缺失、版本不匹配、初始化检查时动态库加载失败、已加载的加密库不兼容，或内核是 3.6 至 3.9、3.14、3.15 时，自动切换到随包提供的 CPython 3.10.22。工作台始终显示在原内核。两条路径复用同一套许可证、界面和建模核心。
@@ -48,7 +48,7 @@ import os, sys
 from pathlib import Path
 
 arch = os.uname().machine
-wheel = Path(f"bank_model-0.6.6-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
+wheel = Path(f"bank_model-0.6.7-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
 sys.path.insert(0, str(wheel.resolve(strict=True)))
 
 import bankml
@@ -64,7 +64,7 @@ app
 
 ### 图灵平台的存储、恢复和清理
 
-**v0.6.6 升级前请关闭旧内核。** 工作台在首次调用时识别图灵环境，直接把 BankML 管理的文件写入指定的 NFS 数据目录。用 `app.work_dir` 核对实际位置。即使主目录、代码目录和自定义缓存目录都可写，也不会把它们作为图灵的写入目录。指定目录不可用时会停止并提示检查挂载、权限或空间。普通 Jupyter 继续沿用原有目录选择方式。
+**v0.6.7 升级前请关闭旧内核。** 工作台在首次调用时识别图灵环境，直接把 BankML 管理的文件写入指定的 NFS 数据目录。用 `app.work_dir` 核对实际位置。即使主目录、代码目录和自定义缓存目录都可写，也不会把它们作为图灵的写入目录。指定目录不可用时会停止并提示检查挂载、权限或空间。普通 Jupyter 继续沿用原有目录选择方式。
 
 | 内容 | 图灵工作目录内的位置 |
 |---|---|
@@ -85,7 +85,7 @@ app
 
 1. 点击右上角 **当前未激活许可证**。将 8 位机器码、项目名和到期日交给签发人，保留机器码前导零。收到 128 位许可证后在激活页粘贴并确认。
 2. 在 **设置** 中确认目标字段和客户编号，默认为 `target` 和 `cust_id`。在 **数据** 页点击 **导入**，或在首次空白初始化时使用内置的训练和验证测试表。所有数据都必须有客户编号。两张内置表也各自拆为特征集和目标集。
-3. 在 **模型** 中新建模型，进入 **训练任务**，点击 **新建训练任务** 选择特征集、目标集和训练档位。客户编号交集匹配完成且含正负两类样本后，点击 **提交任务**。初始值为 High，可在 **设置 → 训练设置 → 默认训练档位** 中修改并保存。单次选择不影响项目默认值。
+3. 在 **模型** 中新建模型，进入 **训练任务**，点击 **新建训练任务** 选择特征集、目标集和训练档位。点击 **提交任务** 即可排队。任务开始执行时才按客户编号匹配样本。初始值为 High，可在 **设置 → 训练设置 → 默认训练档位** 中修改并保存。单次选择不影响项目默认值。
 4. 操作列提供 **任务详情、重新训练、删除**。后两项需要二次确认。重新训练成功后才替换原模型。删除任务时保留数据、验证历史、打分历史和 CSV。模型正在被使用时无法删除。
 5. 在 **验证** 页选择模型、训练任务、特征集和目标集。可用不同集合分别验证并下载 10 等分和 100 等分的分段 Lift。在 **打分** 页填写任务名称，选择模型、训练任务和特征集。默认对全部客户打分。若只给指定客户打分，在 **评分集** 中选择名单并核对未匹配人数。两页各自保留任务记录。特征列顺序可以不同。
 6. 重新打开工作台会恢复已保存的数据、模型、设置与任务历史。中断的任务需要手动重新提交。**结果位置** 必填，默认在工作目录的 `score/` 下，文件名随任务名称更新，例如 `score/本月打分.csv`。可以手动指定其他 CSV 路径，已有文件不会被覆盖。原文件保持不变时，重启内核后仍可预览和下载。
@@ -172,7 +172,7 @@ Bank Model 和 Datatist Model 的 **特征集**、**目标集** 和 **评分集*
 
 同一份大宽表对应多个标签时，只需导入一次特征集，再分别导入各个两列目标集。特征内容、列顺序和客户行顺序都相同的新副本可复用同一份特征文件。移除数据要确认，只有最后一份引用被移除时才删除工作文件。
 
-**客户匹配**　目标值只能是 0 或 1。同一客户的标签一致时去重，冲突时停止导入。目标集列表显示去重后的正样本比例。训练和验证按客户编号取交集，保留特征集的行顺序与重复行。训练表单会先显示匹配行数、匹配客户数、两侧匹配率和匹配后正样本率。等待匹配时不能提交。交集为空、只有一类样本或匹配失败时，请按提示检查所选数据。更换任意一张表后，需等待当前组合匹配成功。新版五档的训练集回评覆盖全部已匹配且标签已知的行。
+**客户匹配**　目标值只能是 0 或 1。同一客户的标签一致时去重，冲突时停止导入。目标集列表显示去重后的正样本比例。训练和验证按客户编号取交集，保留特征集的行顺序与重复行。新建训练任务时只需选择可用的特征集、目标集和档位。排队期间不进行训练匹配。训练开始后，任务按提交时选定的两张表取交集。交集为空、匹配失败或匹配后缺少正负两类中的任一类时，任务会在拟合前停止并记录原因。请核对所选集合后重试。验证和打分的匹配预览不变。新版五档的训练集回评覆盖全部已匹配且标签已知的行。
 
 **评分集**　评分集工作副本只保留去重后的客户编号。多文件输入按所有分片判断目标是否全为 0。打分默认使用全部特征行。选择评分集后，先按客户编号取交集，页面显示匹配客户数、未匹配客户数和输出行数。没有交集时无法提交。结果只包含匹配行，保留特征集原有行序和重复行。
 
