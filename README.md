@@ -2,11 +2,11 @@
 
 在银行内网的 Jupyter 中导入客户宽表、训练模型、独立验证并批量打分。**下载一个与内核架构匹配的 `.whl`，上传到工作目录即可。** 首次使用需要离线激活。
 
-[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.6.4 示例 Notebook](examples/快速开始.ipynb)
+[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.6.5 示例 Notebook](examples/快速开始.ipynb)
 
-本页适用于 **v0.6.4**。旧版请查看 [v0.6.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.3/README.md)、[v0.6.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.2/README.md)、[v0.6.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.1/README.md)、[v0.6.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.0/README.md)、[v0.5.8 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.8/README.md)、[v0.5.7 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.7/README.md)、[v0.5.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.6/README.md)、[v0.5.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.5/README.md)、[v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
+本页适用于 **v0.6.5**。旧版请查看 [v0.6.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.4/README.md)、[v0.6.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.3/README.md)、[v0.6.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.2/README.md)、[v0.6.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.1/README.md)、[v0.6.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.0/README.md)、[v0.5.8 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.8/README.md)、[v0.5.7 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.7/README.md)、[v0.5.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.6/README.md)、[v0.5.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.5/README.md)、[v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
 
-### 0.6.4 兼容范围
+### 0.6.5 兼容范围
 
 Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。按 **Jupyter 内核架构** 选择一个文件。可在 Notebook 中执行 `import os, sys` 和 `print(os.uname().machine, sys.version)` 查看。
 
@@ -14,8 +14,8 @@ Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。�
 
 | 内核架构 | 单文件交付包 | 约占空间 |
 | --- | --- | ---: |
-| Intel / AMD | `bank_model-0.6.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 66 MiB |
-| ARM64 | `bank_model-0.6.4-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 61 MiB |
+| Intel / AMD | `bank_model-0.6.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 66 MiB |
+| ARM64 | `bank_model-0.6.5-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 61 MiB |
 
 - CPython 3.10 至 3.13 会先检查当前内核。NumPy 1.26.4（3.13 使用 2.2.6）、Pandas 2.2.3、SciPy 1.15.3、LightGBM 4.6.0 和 PyArrow 20.0.0 的版本匹配且可正常导入时，优先使用当前内核。
 - 依赖缺失、版本不匹配、初始化检查时动态库加载失败、已加载的加密库不兼容，或内核是 3.6 至 3.9、3.14、3.15 时，自动切换到随包提供的 CPython 3.10.22。工作台始终显示在原内核。两条路径复用同一套许可证、界面和建模核心。
@@ -48,7 +48,7 @@ import os, sys
 from pathlib import Path
 
 arch = os.uname().machine
-wheel = Path(f"bank_model-0.6.4-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
+wheel = Path(f"bank_model-0.6.5-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
 sys.path.insert(0, str(wheel.resolve(strict=True)))
 
 import bankml
@@ -59,10 +59,27 @@ app
 
 - 激活后执行 `bankml.check()` 查看运行环境和版本。执行 `bankml.runtime_path` 查看当前依赖目录。换版本后请重启内核。
 - 离线包包含内置解释器、建模依赖、控件的 Python 组件和 GNU OpenMP。首次调用会在选定的私有目录校验并展开所需文件。请预留 500 MiB，目录需要允许加载动态库。直接导入和安装后导入使用相同的缓存机制。本地文件导入与建模无需联网，平台数据源通过行方提供的读取接口访问。
-- 备用目录生效时，CPython 3.6 和 3.7 会停止写入新字节码缓存，较新版本会将缓存重定向到备用目录。Jupyter 服务、内核在导入本包前的操作以及用户自己的代码仍由平台管理。
+- 图灵或其他银行专用目录生效时，CPython 3.6 和 3.7 会停止写入新字节码缓存，较新版本会将缓存重定向到专用缓存目录。Jupyter 服务、内核在导入本包前的操作以及用户自己的代码仍由平台管理。
 - 工作台使用 Jupyter 现有的 IPython 内核和前端 widgets 渲染能力。前端未启用控件时，激活后可在同一个 Notebook 内参考示例 Notebook 的 Python API 训练、保存、加载和打分。wheel 不修改行方 Jupyter 服务端配置。
 
-首次调用会先在默认缓存、许可和输出目录尝试写入。若无法使用，程序会依次尝试预设的备用目录。无法自动创建最后一级目录时，请按提示联系管理员或手动创建，再执行启动单元格。在 `app.work_dir` 查看实际输出位置。备用目录启用后，模型和打分结果只能保存到该目录内。如果平台禁止在默认位置尝试写入，请先确认使用条件。
+### 图灵平台的存储、恢复和清理
+
+**v0.6.5 升级前请关闭旧内核。** 工作台在首次调用时识别图灵环境，直接把 BankML 管理的文件写入指定的 NFS 数据目录。用 `app.work_dir` 核对实际位置。即使主目录、代码目录和自定义缓存目录都可写，也不会把它们作为图灵的写入目录。指定目录不可用时会停止并提示检查挂载、权限或空间。普通 Jupyter 继续沿用原有目录选择方式。
+
+| 内容 | 图灵工作目录内的位置 |
+|---|---|
+| 机器码和授权 | `.bankml-license/` |
+| 项目设置、任务、验证和打分记录 | `.bankml-database/` |
+| 数据副本、客编索引、模型 | `.bankml-workspace/` |
+| 运行库、训练缓存和临时文件 | `.bankml-cache/` |
+| 下载与同步的临时中转 | `bankml-import-…/`，完成后清理 |
+| 默认打分结果 | `score/` |
+
+**自动恢复**　打开任一工作台时，程序会在当前授权项目的旧工作目录中查找 BankML 保存的 Parquet 副本，重新登记特征集、目标集和评分集。训练和验证使用的集合都适用。已在指定目录内的文件直接复用，其他已识别位置的副本复制到指定目录，保留原文件。可用索引继续复用，缺失或失效的索引在首次匹配时重建。旧库里有可靠记录的集合沿用原名和配对关系。其余集合使用「恢复特征集」等名称加编号，可在数据列表重命名。恢复结果见运行日志。
+
+图灵新版使用独立的工作台库，旧模型和旧任务历史不会自动登记。需要继续使用旧模型时，请在清理前单独载入可信的 `.bml` 并核对结果。已有 NFS 授权优先。旧位置仍有完整有效的匹配授权时，程序会尝试保留原机器码和授权。原容器中的授权文件已丢失且没有可用副本时，需要重新激活。
+
+**一次性清理**　进入 **设置 → 图灵存储与一次性清理 → 检查旧文件**。先确认集合已恢复并核对清单。只勾选确定属于当前项目的旧导出 CSV 和已停用的独用运行缓存。输入「确认删除」后点击永久删除，清单中的旧模型、旧工作台库、本项目独用的旧历史库和勾选项才会被删除。此操作不可撤销，每个项目仅能完成一次。未确认的 CSV、共享历史库、其他项目、所有数据副本和索引、机器码、授权以及新版文件保留。取消或单纯启动工作台不会删除旧文件。
 
 ## 激活和使用
 
@@ -93,7 +110,7 @@ Bank Model 和 Datatist Model 的 **特征集**、**目标集** 和 **评分集*
 
 ## 训练档位
 
-v0.6.4 新建任务提供五档，初始选择 High。两个工作台和 Python 接口均使用单期训练。每个任务选择一对特征集与目标集，使用匹配后标签已知的样本。请在导入前确认标签已经成熟，特征在预测时点可用。
+自 v0.6.4 起新建任务提供五档，初始选择 High。两个工作台和 Python 接口均使用单期训练。每个任务选择一对特征集与目标集，使用匹配后标签已知的样本。请在导入前确认标签已经成熟，特征在预测时点可用。
 
 | 档位 | 训练和打分方式 | score 含义 |
 |---|---|---|
@@ -120,7 +137,7 @@ v0.6.4 新建任务提供五档，初始选择 High。两个工作台和 Python 
 
 ## 数据导入与正样本比例
 
-在 **数据** 页切换 **特征集**、**目标集** 和 **评分集**。点击名称旁的铅笔可重命名，已关联的训练任务仍可找到原数据。默认客户编号为 `cust_id`，目标字段为 `target`。旧工作台保留已保存的字段设置。升级前请关闭使用相同工作目录的旧内核并备份工作台。升级时旧宽表拆成两个逻辑视图，共用原文件。
+在 **数据** 页切换 **特征集**、**目标集** 和 **评分集**。点击名称旁的铅笔可重命名，已关联的训练任务仍可找到原数据。默认客户编号为 `cust_id`，目标字段为 `target`。普通 Jupyter 的旧工作台保留已保存的字段设置。升级前请关闭使用相同工作目录的旧内核并备份工作台。升级时旧宽表拆成两个逻辑视图，共用原文件。
 
 从三个列表中的任一入口导入，识别规则都相同。只把 **设置** 中指定的目标字段当作标签。其他列即使只有 0 和 1，也按特征处理。要导入自定义目标列，请先将源表中的列名改为已设置的目标字段名。
 
@@ -174,4 +191,4 @@ v0.6.4 新建任务提供五档，初始选择 High。两个工作台和 Python 
 
 **导入会将包含客户明细的完整数据另存为 Parquet 副本。** 请确认工作目录有足够的可用空间并符合数据管理要求。数据和模型保存在 `.bankml-workspace/` 下，未额外加密。悬停在数据列表的「已保存工作副本」可查看实际路径。确认移除仅删除程序保存的数据副本，不修改原文件。任务正在使用数据时不能移除。
 
-首次使用新的许可目录需要激活。默认保存在 `~/.local/share/bank-model/license`，使用备用目录时保存在其中的 `.bankml-license` 子目录。请勿在公开问题、截图或示例文件中提交真实客户数据、模型、机器码或许可证。
+普通 Jupyter 首次使用新的许可目录需要激活。默认保存在 `~/.local/share/bank-model/license`，使用备用目录时保存在其中的 `.bankml-license` 子目录。请勿在公开问题、截图或示例文件中提交真实客户数据、模型、机器码或许可证。

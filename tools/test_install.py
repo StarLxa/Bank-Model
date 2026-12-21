@@ -18,7 +18,6 @@ deps = ("numpy", "pandas", "scipy", "lightgbm", "pyarrow", "ipywidgets")
 preexisting = [name for name in deps if importlib.util.find_spec(name)]
 assert not preexisting, preexisting
 events = []
-denied = []
 def audit(event, args):
     if event in ("subprocess.Popen", "os.exec", "os.system", "os.spawn", "os.posix_spawn", "os.fork", "socket.connect"):
         events.append(event)
@@ -36,9 +35,6 @@ def audit(event, args):
             if isinstance(target, int):
                 continue
             path = Path(os.fsdecode(target)).resolve()
-            if event == "os.mkdir" and path == DEFAULT_CACHE and not denied:
-                denied.append(path)
-                raise PermissionError("Jupyter denies the default cache")
             if path != ROOT and ROOT not in path.parents:
                 events.append((event, str(target)))
                 raise PermissionError(events[-1])
@@ -50,9 +46,6 @@ if RESTRICT:
     sys.dont_write_bytecode = False
 if hasattr(sys, "addaudithook"):
     sys.addaudithook(audit)
-elif RESTRICT:
-    DEFAULT_CACHE.write_text("blocked")
-    denied.append(DEFAULT_CACHE)
 sys.path.insert(0, WHEEL)
 import bankml
 assert bankml.__version__ == VERSION and {"ui", "dt_ui"}.issubset(dir(bankml))
@@ -61,7 +54,8 @@ if RESTRICT:
     bankml._locations.bank_folder = ROOT.name
     bankml._locations.bank_parent = ROOT.parent
     panel = bankml.ui()
-    assert denied == [DEFAULT_CACHE]
+    assert not DEFAULT_CACHE.exists()
+    assert not Path(os.environ["BANKML_LICENSE_DIR"]).exists()
     assert panel.work_dir == ROOT and Path.cwd() == ORIGINAL
     assert Path(tempfile.gettempdir()) == ROOT / ".bankml-cache"
     assert Path(sys.pycache_prefix) == ROOT / ".bankml-cache"
