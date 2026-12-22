@@ -123,6 +123,14 @@ jobs:
             echo 'This release already exists. Use a new version.' >&2
             exit 1
           fi
+          # Keep the multi-platform release private until all six standalone
+          # archives and the combined checksum manifest have been verified.
+          if [[ "$version" == "0.7.0" ]]; then
+            gh release create "v$version" "${wheels[@]}" --draft \
+              --target "$GITHUB_SHA" --title "Bank-Model v$version" \
+              --notes "正在校验各平台安装包。"
+            exit 0
+          fi
           gh release create "v$version" "${wheels[@]}" SHA256SUMS \
             --target "$GITHUB_SHA" --title "Bank-Model v$version" \
             --notes "适用于 Linux、常规 CPython 3.6 至 3.15 和 glibc 2.17 及以上。保留完整文件名即可使用 pip 19.3 及以上版本安装，直接加载无需 pip。根据内核架构下载一个 .whl 即可。请勿下载 Source code 作为安装包。首次使用需要离线许可证。[打开 Jupyter 使用说明](https://github.com/$GITHUB_REPOSITORY/blob/v$version/README.md)"

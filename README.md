@@ -1,12 +1,34 @@
 # Bank-Model
 
-在银行内网的 Jupyter 中导入客户宽表、训练模型、独立验证并批量打分。**下载一个与内核架构匹配的 `.whl`，上传到工作目录即可。** 首次使用需要离线激活。
+在内网导入客户宽表，完成训练、独立验证和批量打分。首次使用需离线激活。Windows 和 Linux 独立工作台自带运行环境，按品牌选择一个压缩包。Bank Model 显示特征权重，Datatist Model 隐藏特征权重。
 
-[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.6.8 示例 Notebook](examples/快速开始.ipynb)
+[下载正式版](https://github.com/StarLxa/Bank-Model/releases/latest) · [查看各版本](https://github.com/StarLxa/Bank-Model/releases) · [0.7.0 示例 Notebook](examples/快速开始.ipynb)
 
-本页适用于 **v0.6.8**。旧版请查看 [v0.6.7 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.7/README.md)、[v0.6.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.6/README.md)、[v0.6.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.5/README.md)、[v0.6.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.4/README.md)、[v0.6.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.3/README.md)、[v0.6.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.2/README.md)、[v0.6.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.1/README.md)、[v0.6.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.0/README.md)、[v0.5.8 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.8/README.md)、[v0.5.7 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.7/README.md)、[v0.5.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.6/README.md)、[v0.5.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.5/README.md)、[v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
+本页适用于 **v0.7.0**。旧版请查看 [v0.6.8 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.8/README.md)、[v0.6.7 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.7/README.md)、[v0.6.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.6/README.md)、[v0.6.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.5/README.md)、[v0.6.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.4/README.md)、[v0.6.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.3/README.md)、[v0.6.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.2/README.md)、[v0.6.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.1/README.md)、[v0.6.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.6.0/README.md)、[v0.5.8 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.8/README.md)、[v0.5.7 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.7/README.md)、[v0.5.6 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.6/README.md)、[v0.5.5 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.5/README.md)、[v0.5.4 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.4/README.md)、[v0.5.3 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.3/README.md)、[v0.5.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.2/README.md)、[v0.5.1 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.1/README.md)、[v0.5.0 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.5.0/README.md) 或 [v0.4.2 使用说明](https://github.com/StarLxa/Bank-Model/blob/v0.4.2/README.md)。
 
-### 0.6.8 兼容范围
+## 选择安装包
+
+| 环境 | 下载文件 | 启动方式 |
+|---|---|---|
+| Windows 10 / 11 x64 | [Bank Model](https://github.com/StarLxa/Bank-Model/releases/download/v0.7.0/Bank-Model-0.7.0-Windows-x64.zip) · [Datatist Model](https://github.com/StarLxa/Bank-Model/releases/download/v0.7.0/Datatist-Model-0.7.0-Windows-x64.zip) | 完整解压，双击根目录的品牌 EXE |
+| Linux x86_64 | [Bank Model](https://github.com/StarLxa/Bank-Model/releases/download/v0.7.0/Bank-Model-0.7.0-Linux-x86_64.tar.gz) · [Datatist Model](https://github.com/StarLxa/Bank-Model/releases/download/v0.7.0/Datatist-Model-0.7.0-Linux-x86_64.tar.gz) | 解压后执行 `./start.sh` |
+| Linux ARM64 | [Bank Model](https://github.com/StarLxa/Bank-Model/releases/download/v0.7.0/Bank-Model-0.7.0-Linux-aarch64.tar.gz) · [Datatist Model](https://github.com/StarLxa/Bank-Model/releases/download/v0.7.0/Datatist-Model-0.7.0-Linux-aarch64.tar.gz) | 解压后执行 `./start.sh` |
+| Linux Jupyter | [x86_64](https://github.com/StarLxa/Bank-Model/releases/download/v0.7.0/bank_model-0.7.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl) · [ARM64](https://github.com/StarLxa/Bank-Model/releases/download/v0.7.0/bank_model-0.7.0-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl) | 按内核架构下载一个 wheel，上传到工作目录 |
+
+[打开独立工作台使用说明](docs/v0.7.0/工作台.md) · [校验文件](https://github.com/StarLxa/Bank-Model/releases/download/v0.7.0/SHA256SUMS)
+
+Linux 浏览器工作台要求 glibc 2.28 及以上。首次启动设置管理员密码，使用浏览器访问 `https://服务器地址:8743`。成员共享同一个工作区和任务队列，可下载验证汇总。其余导出和公共数据删除由管理员操作。
+
+<details>
+<summary>查看独立工作台截图（内置示例）</summary>
+
+![Bank Model 独立工作台](docs/v0.7.0/workbench.png)
+
+</details>
+
+## Jupyter 单文件版
+
+### 0.7.0 兼容范围
 
 Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。按 **Jupyter 内核架构** 选择一个文件。可在 Notebook 中执行 `import os, sys` 和 `print(os.uname().machine, sys.version)` 查看。
 
@@ -14,8 +36,8 @@ Linux 64 位、glibc 2.17 及以上，常规带 GIL 的 CPython 3.6 至 3.15。�
 
 | 内核架构 | 单文件交付包 | 约占空间 |
 | --- | --- | ---: |
-| Intel / AMD | `bank_model-0.6.8-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 66 MiB |
-| ARM64 | `bank_model-0.6.8-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 61 MiB |
+| Intel / AMD | `bank_model-0.7.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 66 MiB |
+| ARM64 | `bank_model-0.7.0-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 61 MiB |
 
 - CPython 3.10 至 3.13 会先检查当前内核。NumPy 1.26.4（3.13 使用 2.2.6）、Pandas 2.2.3、SciPy 1.15.3、LightGBM 4.6.0 和 PyArrow 20.0.0 的版本匹配且可正常导入时，优先使用当前内核。
 - 依赖缺失、版本不匹配、初始化检查时动态库加载失败、已加载的加密库不兼容，或内核是 3.6 至 3.9、3.14、3.15 时，自动切换到随包提供的 CPython 3.10.22。工作台始终显示在原内核。两条路径复用同一套许可证、界面和建模核心。
@@ -48,7 +70,7 @@ import os, sys
 from pathlib import Path
 
 arch = os.uname().machine
-wheel = Path(f"bank_model-0.6.8-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
+wheel = Path(f"bank_model-0.7.0-py3-none-manylinux_2_17_{arch}.manylinux2014_{arch}.whl")
 sys.path.insert(0, str(wheel.resolve(strict=True)))
 
 import bankml
@@ -64,7 +86,7 @@ app
 
 ### 图灵平台的存储、恢复和清理
 
-**v0.6.8 升级前请关闭旧内核。** 工作台在首次调用时识别图灵环境，直接把 BankML 管理的文件写入指定的 NFS 数据目录。用 `app.work_dir` 核对实际位置。即使主目录、代码目录和自定义缓存目录都可写，也不会把它们作为图灵的写入目录。指定目录不可用时会停止并提示检查挂载、权限或空间。普通 Jupyter 继续沿用原有目录选择方式。
+**v0.7.0 升级前请关闭旧内核。** 工作台在首次调用时识别图灵环境，直接把 BankML 管理的文件写入指定的 NFS 数据目录。用 `app.work_dir` 核对实际位置。即使主目录、代码目录和自定义缓存目录都可写，也不会把它们作为图灵的写入目录。指定目录不可用时会停止并提示检查挂载、权限或空间。普通 Jupyter 继续沿用原有目录选择方式。
 
 | 内容 | 图灵工作目录内的位置 |
 |---|---|
